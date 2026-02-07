@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Crypto Finding Messenger Interface Server</title>
+
+<style>
+body {
+    margin:0;
+    background:#020b05;
+    font-family: monospace;
+    color:#00ff88;
+    overflow:auto;
+}
+
+header {
+    text-align:center;
+    padding:20px;
+    font-size:22px;
+    letter-spacing:2px;
+    border-bottom:1px solid #00ff88;
+    text-shadow:0 0 10px #00ff88;
+}
+
+#chat {
+    padding:20px;
+    height:calc(100vh - 80px);
+    overflow-y:scroll;
+    scrollbar-width: thin;
+}
+
+/* Chrome scrollbar */
+#chat::-webkit-scrollbar {
+    width:6px;
+}
+#chat::-webkit-scrollbar-thumb {
+    background:#00ff88;
+}
+
+.msg {
+    max-width:70%;
+    padding:10px 14px;
+    margin:10px 0;
+    border-radius:6px;
+    animation:fadeIn .6s ease;
+}
+
+.left {
+    background:#021a10;
+    border:1px solid #00ff88;
+}
+
+.right {
+    background:#003322;
+    border:1px solid #00ffaa;
+    margin-left:auto;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1;}
+}
+
+/* Scanlines */
+body:after {
+    content:"";
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0) 0px,
+        rgba(0,0,0,0) 2px,
+        rgba(0,0,0,.15) 3px
+    );
+    pointer-events:none;
+}
+
+/* Blinking cursor */
+.cursor {
+    display:inline-block;
+    width:10px;
+    background:#00ff88;
+    margin-left:5px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink {
+    0%,50% {opacity:1;}
+    51%,100% {opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Crypto Finding Messenger Interface Server<span class="cursor"></span>
+</header>
+
+<div id="chat"></div>
+
+<script>
+const chat = document.getElementById("chat");
+
+function send(text, side){
+    const div = document.createElement("div");
+    div.className = "msg " + side;
+    div.textContent = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+/* Timeline */
+
+setTimeout(()=>send("Apple Interface Status: HACKED","right"),7000);
+
+setTimeout(()=>send("FBI is on the line.","left"),15000);
+
+setTimeout(()=>send("Hello, FBI how can I help you?","left"),20000);
+
+setTimeout(()=>send("Hi. It’s Apple Construction Team.","right"),27000);
+
+setTimeout(()=>send("Okay, what is the problem here then?","left"),35000);
+
+setTimeout(()=>send("Apple has been HACKED by a person that we don’t know who it is.","right"),41000);
+
+setTimeout(()=>send("Okay. What’s the HACKED code?","left"),46000);
+
+setTimeout(()=>send('HACKED CODE === "kdksnksoaksksojmkdisksmsojsns".',"right"),56000);
+
+setTimeout(()=>send("It’s from Sweden.","left"),63000);
+
+setTimeout(()=>send("Okay, contact us when you get more details.","right"),71000);
+
+setTimeout(()=>send("Yes. We will.","left"),76000);
+
+setTimeout(()=>send("Good.","right"),79000);
+</script>
+
+</body>
+</html>
